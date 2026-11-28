@@ -294,25 +294,33 @@ class TensorBoard(Callback):
         self.log_dir = log_dir
 
         import tensorflow as tf
-        self.writer = tf.compat.v1.summary.FileWriter(self.log_dir)
+        self.writer = tf.summary.create_file_writer(self.log_dir)
 
     def on_epoch_end(self, epoch, logs=None):
         logs = logs or {}
         self._write_logs(logs, epoch)
 
     def _write_logs(self, logs, index):
-        for name, value in logs.items():
-            if name in ['batch', 'size']:
-                continue
-            import tensorflow as tf
-            summary = tf.compat.v1.Summary()
-            summary_value = summary.value.add()
-            if isinstance(value, np.ndarray):
-                summary_value.simple_value = value.item()
-            else:
-                summary_value.simple_value = value
-            summary_value.tag = name
-            self.writer.add_summary(summary, index)
+        # for name, value in logs.items():
+        #     if name in ['batch', 'size']:
+        #         continue
+        #     import tensorflow as tf
+        #     summary = tf.compat.v1.Summary()
+        #     summary_value = summary.value.add()
+        #     if isinstance(value, np.ndarray):
+        #         summary_value.simple_value = value.item()
+        #     else:
+        #         summary_value.simple_value = value
+        #     summary_value.tag = name
+        #     self.writer.add_summary(summary, index)
+        import tensorflow as tf
+        with self.writer.as_default():
+            for name, value in logs.items():
+                if name in ["batch", "size"]:
+                    continue
+                if isinstance(value, np.ndarray):
+                    value = value.item()
+                tf.summary.scalar(name, value, step=index)
         self.writer.flush()
 
     def __del__(self):
