@@ -92,7 +92,8 @@ def main(path_pattern, dst_dir, size=1024):
                 image = image[:3]  # take only 3 RGB channels
                 if image.sum() > 100:  # prevent empty masks
                     i += 1
-                    dst_name = "{}_{}_{}.tif".format(city, name, str(i).zfill(5))
+                    # dst_name = "{}_{}_{}.tif".format(city, name, str(i).zfill(5))
+                    dst_name = f"{name}.tif"
                     dst_image_path = os.path.join(dst_image_dir, dst_name)
                     dst_mask_path = os.path.join(dst_mask_dir, dst_name)
 
