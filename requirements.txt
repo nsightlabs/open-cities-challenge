@@ -2,7 +2,7 @@ torch
 torchvision
 segmentation-models-pytorch
 tensorflow
-tensorboard==1.11.0
+tensorboard
 albumentations
 shapely
 aeronet==0.0.7
