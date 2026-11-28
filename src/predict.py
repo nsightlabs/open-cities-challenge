@@ -46,7 +46,7 @@ def model_from_config(path: str):
     init_params["encoder_weights"] = None  # because we will load pretrained weights for whole model
     model = getters.get_model(architecture=cfg.model.architecture, init_params=init_params)
     checkpoint_path = os.path.join(cfg.logdir, "checkpoints", "best.pth")
-    state_dict = torch.load(checkpoint_path)["state_dict"]
+    state_dict = torch.load(checkpoint_path, map_location="cpu", weights_only=False)["state_dict"]
     model.load_state_dict(state_dict)
     return model
 
