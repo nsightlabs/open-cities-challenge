@@ -11,7 +11,6 @@ model:
     activation: sigmoid
 
 data:
-
   df_path: ./data/processed/train_folds.csv
   fold: 1
 
@@ -26,8 +25,8 @@ data:
   dataset_pseudo:
     name: SegmentationDataset
     init_params:
-      images_dir: ./data/processes/stage2/images
-      masks_dir: ./data/processes/stage2/masks
+      images_dir: ./data/processed/stage2/images
+      masks_dir: ./data/processed/stage2/masks
       transform_name: train_transform_4
 
   valid_dataset:
@@ -53,7 +52,6 @@ data:
     num_workers: 16
 
 training:
-
   losses:
     mask:
       name: DiceLoss
