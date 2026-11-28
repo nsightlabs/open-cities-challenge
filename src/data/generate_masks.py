@@ -80,7 +80,7 @@ def main(path_pattern):
         profile = read_profile(tif_path)
         gj_correct_crs(geojson_path)
         fc = ds.FeatureCollection.read(geojson_path)
-        fc = fc.reproject(profile["crs"])
+        # fc = fc.reproject(profile["crs"])
 
         # generate raster from geometries
         geometries = [f.geometry for f in fc]
