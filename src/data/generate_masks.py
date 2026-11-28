@@ -33,10 +33,10 @@ def rasterize(geometries, transform, shape):
     return mask
 
 
-def save_raster(path, raster, crs, transform):
+def save_raster(path, raster, crs, transform, driver="GTiff"):
     """Write raster to file"""
     profile = dict(
-        driver="GTiff",
+        driver=driver,
         height=raster.shape[0],
         width=raster.shape[1],
         count=1,
@@ -91,7 +91,7 @@ def main(path_pattern):
         )
 
         # save raster on disk
-        save_raster(dst_path, mask, crs=profile["crs"], transform=profile["transform"])
+        save_raster(dst_path, mask, crs=profile["crs"], transform=profile["transform"], driver=profile["driver"])
 
 
 if __name__ == "__main__":
