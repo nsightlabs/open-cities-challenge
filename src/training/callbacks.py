@@ -294,7 +294,7 @@ class TensorBoard(Callback):
         self.log_dir = log_dir
 
         import tensorflow as tf
-        self.writer = tf.summary.FileWriter(self.log_dir)
+        self.writer = tf.summary.create_file_writer(self.log_dir)
 
     def on_epoch_end(self, epoch, logs=None):
         logs = logs or {}
