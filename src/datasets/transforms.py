@@ -43,7 +43,7 @@ train_transform_2 = A.Compose([
     A.PadIfNeeded(768, 768, p=1),
     A.RandomCrop(768, 768, p=1.),
     A.HorizontalFlip(p=0.75),
-    A.Downscale(scale_min=0.5, scale_max=0.75, p=0.05),
+    A.Downscale(scale_range=(0.5, 0.75), p=0.05),
 
     # color transforms
     A.OneOf(
@@ -62,7 +62,7 @@ train_transform_2 = A.Compose([
         [
             A.GaussNoise(p=1),
             A.MultiplicativeNoise(p=1),
-            A.IAASharpen(p=1),
+            A.Sharpen(p=1),
             # A.ImageCompression(quality_lower=0.7, p=1),
             A.GaussianBlur(p=1),
         ],
@@ -100,7 +100,7 @@ train_transform_3 = A.Compose([
         [
             A.GaussNoise(p=1),
             A.MultiplicativeNoise(p=1),
-            A.IAASharpen(p=1),
+            A.Sharpen(p=1),
             # A.ImageCompression(quality_lower=0.7, p=1),
             A.GaussianBlur(p=1),
         ],
@@ -115,7 +115,7 @@ test_transform_3 = test_transform_1
 # crop 768 and very hard augs
 train_transform_4 = A.Compose([
 
-    A.ShiftScaleRotate(scale_limit=0.2, rotate_limit=45, border_mode=0, value=0, p=0.7),
+    A.Affine(scale_limit=0.2, rotate_limit=45, border_mode=0, value=0, p=0.7),
     A.PadIfNeeded(768, 768, border_mode=0, value=0, p=1.),
     A.RandomCrop(768, 768, p=1.),
     A.HorizontalFlip(p=0.75),
@@ -140,7 +140,7 @@ train_transform_4 = A.Compose([
             A.ElasticTransform(p=1),
             A.OpticalDistortion(p=1),
             A.GridDistortion(p=1),
-            A.IAAPerspective(p=1),
+            A.Perspective(p=1),
         ],
         p=0.2,
     ),
@@ -150,7 +150,7 @@ train_transform_4 = A.Compose([
         [
             A.GaussNoise(p=1),
             A.MultiplicativeNoise(p=1),
-            A.IAASharpen(p=1),
+            A.Sharpen(p=1),
             A.GaussianBlur(p=1),
         ],
         p=0.2,
