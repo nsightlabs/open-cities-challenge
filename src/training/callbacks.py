@@ -305,7 +305,7 @@ class TensorBoard(Callback):
             if name in ['batch', 'size']:
                 continue
             import tensorflow as tf
-            summary = tf.Summary()
+            summary = tf.compat.v1.Summary()
             summary_value = summary.value.add()
             if isinstance(value, np.ndarray):
                 summary_value.simple_value = value.item()
