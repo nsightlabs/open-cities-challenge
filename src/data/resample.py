@@ -1,12 +1,14 @@
 import os
 import glob
 import argparse
+import shutil
 
 
 def resample(src_path: str, dst_path: str, dst_res: float):
-    command = f"gdalwarp -co COMPRESS=JPEG -co TILED=YES -co BLOCKXSIZE=256 -co BLOCKYSIZE=256 -co NUM_THREADS=ALL_CPUS -r bilinear " + \
-                   f"-tr {dst_res} -{dst_res} {src_path} {dst_path}"
-    os.system(command)
+    shutil.copy(src_path, dst_path)
+    # command = f"gdalwarp -co COMPRESS=JPEG -co TILED=YES -co BLOCKXSIZE=256 -co BLOCKYSIZE=256 -co NUM_THREADS=ALL_CPUS -r bilinear " + \
+    #                f"-tr {dst_res} -{dst_res} {src_path} {dst_path}"
+    # os.system(command)
 
 def main(path_pattern: str, dst_res: float = 0.1):
     
