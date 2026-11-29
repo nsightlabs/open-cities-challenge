@@ -1,6 +1,10 @@
+import os
 import warnings
 import albumentations as A
-
+TILE_SIZE = os.environ.get("TILE_SIZE", 1024)
+print("="*50)
+print(f"TILE SIZE: {TILE_SIZE}")
+print("="*50)
 warnings.simplefilter("ignore")
 
 # --------------------------------------------------------------------
@@ -22,7 +26,7 @@ post_transform = A.Lambda(name="post_transform", image=post_transform, mask=post
 
 # crop 512
 train_transform_1 = A.Compose([
-    A.RandomCrop(512, 512, p=1.),
+    A.RandomCrop(TILE_SIZE // 2, TILE_SIZE // 2, p=1.),
     A.HorizontalFlip(p=0.75),
     A.RandomBrightnessContrast(p=0.5),
     post_transform,
@@ -40,8 +44,8 @@ test_transform_1 = A.Compose([
 train_transform_2 = A.Compose([
 
     A.RandomScale(scale_limit=0.3, p=0.5),
-    A.PadIfNeeded(768, 768, p=1),
-    A.RandomCrop(768, 768, p=1.),
+    A.PadIfNeeded(int(TILE_SIZE * 0.75), int(TILE_SIZE * 0.75), p=1),
+    A.RandomCrop(int(TILE_SIZE * 0.75), int(TILE_SIZE * 0.75), p=1.),
     A.HorizontalFlip(p=0.75),
     A.Downscale(scale_range=(0.5, 0.75), p=0.05),
 
@@ -78,8 +82,8 @@ test_transform_2 = test_transform_1
 train_transform_3 = A.Compose([
 
     A.RandomScale(scale_limit=0.3, p=0.5),
-    A.PadIfNeeded(1024, 1024, p=1),
-    A.RandomCrop(1024, 1024, p=1.),
+    A.PadIfNeeded(TILE_SIZE, TILE_SIZE, p=1),
+    A.RandomCrop(TILE_SIZE, TILE_SIZE, p=1.),
     A.HorizontalFlip(p=0.75),
     A.Downscale(scale_min=0.5, scale_max=0.75, p=0.05),
 
@@ -116,8 +120,8 @@ test_transform_3 = test_transform_1
 train_transform_4 = A.Compose([
 
     A.Affine(scale_limit=0.2, rotate_limit=45, border_mode=0, value=0, p=0.7),
-    A.PadIfNeeded(768, 768, border_mode=0, value=0, p=1.),
-    A.RandomCrop(768, 768, p=1.),
+    A.PadIfNeeded(int(TILE_SIZE * 0.75), int(TILE_SIZE * 0.75), border_mode=0, value=0, p=1.),
+    A.RandomCrop(int(TILE_SIZE * 0.75), int(TILE_SIZE * 0.75), p=1.),
     A.HorizontalFlip(p=0.75),
     A.Downscale(scale_min=0.5, scale_max=0.75, p=0.05),
     A.MaskDropout(max_objects=3, image_fill_value=0, mask_fill_value=0, p=0.1),
