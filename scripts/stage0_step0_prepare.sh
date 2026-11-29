@@ -6,7 +6,7 @@ mkdir -p $INTER_DATA_DIR
 mkdir -p $PROCESSED_DATA_DIR
 
 echo "Extracting test files..."
-tar -xvzf $RAW_DATA_DIR/test.tgz -C $INTER_DATA_DIR
+tar -xzf $RAW_DATA_DIR/test.tgz -C $INTER_DATA_DIR
 
 # stitch test small images into big tif files
 echo "Stitching test files..."

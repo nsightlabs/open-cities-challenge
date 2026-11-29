@@ -7,7 +7,7 @@ mkdir -p $PROCESSED_DATA_DIR
 
 # unpack data archives
 echo "Extracting train tier 1 files..."
-tar -xvzf $RAW_DATA_DIR/train_tier_1.tgz -C $INTER_DATA_DIR
+tar -xzf $RAW_DATA_DIR/train_tier_1.tgz -C $INTER_DATA_DIR
 
 # resample train data to 0.1 meters per pixel
 echo "Resamping train data to 0.1 m/pixel"
