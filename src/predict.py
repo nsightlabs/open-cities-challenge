@@ -168,7 +168,7 @@ def main(args):
             dst_path = os.path.join(dst_sliced_dir, image_id)
             
             if args.image_type == "PNG":
-                write_tile_png(dst_path, prediction)
+                write_tile_png(dst_path, prediction[0])
             elif args.image_type == "GEOTIFF":
                 profile = test_dataset.read_image_profile(image_id)
                 write_tile(dst_path, prediction, profile, compress="lzw", driver="GTiff")

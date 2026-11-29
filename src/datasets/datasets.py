@@ -61,6 +61,7 @@ class SegmentationDataset(Dataset):
         elif self.image_type == 'PNG':
             import cv2
             image = cv2.imread(path)
+            image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
         return image
 
     def read_mask(self, path):
