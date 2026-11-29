@@ -64,6 +64,10 @@ def write_tile(dst_path, tile, profile, **kwargs):
     profile.update(**kwargs)
     with rasterio.open(dst_path, "w", **profile) as dst:
         dst.write(tile)
+        
+def write_tile_png(dst_path, tile):
+    import cv2
+    cv2.imwrite(dst_path, tile)
 
 
 def slice_to_tiles(args):
@@ -161,9 +165,13 @@ def main(args):
 
         for image_id, prediction in zip(ids, predictions):
             prediction = prediction.round().int().cpu().numpy().astype("uint8")
-            profile = test_dataset.read_image_profile(image_id)
             dst_path = os.path.join(dst_sliced_dir, image_id)
-            write_tile(dst_path, prediction, profile, compress="lzw", driver="GTiff")
+            
+            if args.image_type == "PNG":
+                write_tile_png(dst_path, prediction)
+            elif args.image_type == "GEOTIFF":
+                profile = test_dataset.read_image_profile(image_id)
+                write_tile(dst_path, prediction, profile, compress="lzw", driver="GTiff")
 
 
 if __name__ == "__main__":
@@ -175,6 +183,7 @@ if __name__ == "__main__":
     parser.add_argument('--dst_dir', type=str, required=True)
     parser.add_argument('--batch_size', type=int, default=8)
     parser.add_argument('--gpu', type=str, default='0')
+    parser.add_argument("--image_type", default="GEOTIFF", type=str)
     args = parser.parse_args()
 
     main(args)

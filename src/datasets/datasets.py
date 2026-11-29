@@ -20,6 +20,7 @@ class SegmentationDataset(Dataset):
             images_dir: str,
             masks_dir: str,
             ids: Optional[list] = None,
+            image_type: str = 'GEOTIFF',
             transform_name: Optional[str] = None,
     ):
         super().__init__()
@@ -27,6 +28,7 @@ class SegmentationDataset(Dataset):
         self.images_dir = images_dir
         self.masks_dir = masks_dir
         self.transform = transforms.__dict__[transform_name] if transform_name else None
+        self.image_type = image_type
 
     def __len__(self):
         return len(self.ids)
@@ -52,15 +54,20 @@ class SegmentationDataset(Dataset):
         return sample
 
     def read_image(self, path):
-        with rasterio.open(path) as f:
-            image = f.read()
-        image = image.transpose(1, 2, 0)
+        if self.image_type == "GEOTIFF":
+            with rasterio.open(path) as f:
+                image = f.read()
+            image = image.transpose(1, 2, 0)
+        elif self.image_type == 'PNG':
+            import cv2
+            image = cv2.imread(path)
         return image
 
     def read_mask(self, path):
         return self.read_image(path).squeeze()
 
     def read_image_profile(self, id):
+        assert self.image_type == "GEOTIFF", "Can only read profiles for GEOTIFF Images"
         path = os.path.join(self.images_dir, id)
         with rasterio.open(path) as f:
             return f.profile
@@ -68,11 +75,12 @@ class SegmentationDataset(Dataset):
 
 class TestSegmentationDataset(Dataset):
 
-    def __init__(self, images_dir, transform_name=None):
+    def __init__(self, images_dir, transform_name=None, image_type: str = 'GEOTIFF',):
         super().__init__()
         self.ids = os.listdir(images_dir)
         self.images_dir = images_dir
         self.transform = transforms.__dict__[transform_name] if transform_name else None
+        self.image_type = image_type
 
     def __len__(self):
         return len(self.ids)
@@ -92,12 +100,17 @@ class TestSegmentationDataset(Dataset):
         return sample
 
     def read_image(self, path):
-        with rasterio.open(path) as f:
-            image = f.read()[:3]
-        image = image.transpose(1, 2, 0)
+        if self.image_type == "GEOTIFF":
+            with rasterio.open(path) as f:
+                image = f.read()[:3]
+            image = image.transpose(1, 2, 0)
+        elif self.image_type == 'PNG':
+            import cv2
+            image = cv2.imread(path)
         return image
 
     def read_image_profile(self, id):
+        assert self.image_type == "GEOTIFF", "Can only read profiles for GEOTIFF Images"
         path = os.path.join(self.images_dir, id)
         with rasterio.open(path) as f:
             return f.profile
