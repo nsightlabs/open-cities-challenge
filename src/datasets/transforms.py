@@ -1,7 +1,7 @@
 import os
 import warnings
 import albumentations as A
-TILE_SIZE = os.environ.get("TILE_SIZE", 1024)
+TILE_SIZE = int(os.environ.get("TILE_SIZE", 1024))
 print("="*50)
 print(f"TILE SIZE: {TILE_SIZE}")
 print("="*50)
