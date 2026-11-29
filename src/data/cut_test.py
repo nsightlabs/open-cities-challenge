@@ -41,9 +41,9 @@ def main(images_dir, masks_dir, dst_dir, image_type, size=1024):
         elif image_type == "PNG":
             import cv2
             image_src = cv2.imread(image_path)
-            mask_src = cv2.imread(mask_path)
+            mask_src = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
             
-            assert image_src.shape == mask_src.shape
+            assert image_src.shape[:2] == mask_src.shape[:2]
             
 
         name = mask_path.split("/")[-1][:-4]  # remove extension

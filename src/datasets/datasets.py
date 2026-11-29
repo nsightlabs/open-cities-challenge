@@ -64,6 +64,9 @@ class SegmentationDataset(Dataset):
         return image
 
     def read_mask(self, path):
+        if self.image_type == 'PNG':
+            import cv2
+            return cv2.imread(path, cv2.IMREAD_GRAYSCALE)
         return self.read_image(path).squeeze()
 
     def read_image_profile(self, id):

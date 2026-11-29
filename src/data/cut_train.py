@@ -103,7 +103,7 @@ def main(path_pattern, dst_dir, image_type="GEOTIFF", size=1024):
         elif image_type == "PNG":
             import cv2
             image_src = cv2.imread(tif_path)
-            mask_src = cv2.imread(mask_path)
+            mask_src = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
         
         city = tif_path.split("/")[-3]
         name = tif_path.split("/")[-2]
