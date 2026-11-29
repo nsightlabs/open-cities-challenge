@@ -25,7 +25,7 @@ def main(path_pattern: str, dst_res: float = 0.1):
         directory = os.path.dirname(src_path)
         dst_path = os.path.join(directory, prefix + file_name)
 
-        print(f"Resampling {src_path} -> {dst_path}")
+        # print(f"Resampling {src_path} -> {dst_path}")
         resample(src_path, dst_path, dst_res)
 
 

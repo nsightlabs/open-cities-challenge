@@ -123,17 +123,17 @@ def main(path_pattern, dst_dir, image_type="GEOTIFF", size=1024):
                 dst_image_path = os.path.join(dst_image_dir, dst_name)
                 dst_mask_path = os.path.join(dst_mask_dir, dst_name)
 
-                print(f"Saving: {dst_image_path}")
+                # print(f"Saving: {dst_image_path}")
                 if image_type == "GEOTIFF":
                     save_raster(dst_image_path, image, **image_profile)
                 elif image_type == "PNG":
                     save_other(dst_image_path, image)
-                print(f"Saving: {dst_mask_path}")
+                # print(f"Saving: {dst_mask_path}")
                 if image_type == "GEOTIFF":
                     save_raster(dst_mask_path, mask, **mask_profile)
                 elif image_type == "PNG":
                     save_other(dst_mask_path, mask)
-                print()
+                # print()
 
 
 if __name__ == "__main__":
