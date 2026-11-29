@@ -12,5 +12,5 @@ tar -xvzf $RAW_DATA_DIR/test.tgz -C $INTER_DATA_DIR
 echo "Stitching test files..."
 python -m src.data.stitch_test \
     --df_path=$PROCESSED_DATA_DIR/test_mosaic.csv \
-    --path_pattern=$INTER_DATA_DIR/test/*/*.tif \
+    --path_pattern=$INTER_DATA_DIR/test/*/*$EXT \
     --dst_dir=$PROCESSED_DATA_DIR/test
