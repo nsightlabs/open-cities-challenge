@@ -22,5 +22,5 @@ echo "Slicing tif files..."
 python -m src.data.cut_train \
     --path_pattern=$INTER_DATA_DIR/train_tier_1/*/*/res-*$EXT \
     --dst_dir=$PROCESSED_DATA_DIR/train \
-    --sample_size=1024 \
+    --sample_size=$TILE_SIZE \
     --image_type $IMAGE_TYPE
