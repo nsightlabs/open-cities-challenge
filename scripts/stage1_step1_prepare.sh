@@ -15,11 +15,12 @@ python -m src.data.resample --path_pattern=$INTER_DATA_DIR/train_tier_1/*/*/*.ti
 
 # for each resampled tif file create raster mask from provided geometries in .geojson file
 echo "Creating raster masks"
-python -m src.data.generate_masks --path_pattern=$INTER_DATA_DIR/train_tier_1/*/*/res-*.tif
+python -m src.data.generate_masks --path_pattern=$INTER_DATA_DIR/train_tier_1/*/*/res-*.tif --image_type PNG
 
 # slicing big tif files to small ones with size 1024x1024
 echo "Slicing tif files..."
 python -m src.data.cut_train \
     --path_pattern=$INTER_DATA_DIR/train_tier_1/*/*/res-*.tif \
     --dst_dir=$PROCESSED_DATA_DIR/train \
-    --sample_size=1024
+    --sample_size=1024 \
+    --image_type $IMAGE_TYPE
